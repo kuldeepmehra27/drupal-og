@@ -1,0 +1,49 @@
+{#
+/**
+ * @file
+ * Theme override to display a single page.
+ *
+ * We use Tailwind flexbox to ensure the footer stays at the bottom
+ * of the viewport without overlapping content.
+ */
+#}
+
+<div class="min-h-screen flex flex-col">
+
+  {# ------------------ HEADER ------------------ #}
+  {{ include('@server_theme/header.html.twig') }}
+
+  {# ------------------ BREADCRUMB ------------------ #}
+  {# Uncomment if breadcrumbs are used #}
+  {# {% if page.breadcrumb %}
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+      {{ page.breadcrumb }}
+    </div>
+  {% endif %} #}
+
+  {# ------------------ HIGHLIGHTED CONTENT ------------------ #}
+  {% if page.highlighted %}
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {{ page.highlighted }}
+    </div>
+  {% endif %}
+
+  {# ------------------ HELP REGION ------------------ #}
+  {% if page.help %}
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {{ page.help }}
+    </div>
+  {% endif %}
+
+  {# ------------------ MAIN CONTENT ------------------ #}
+  <main role="main" class="flex-grow mb-10">
+    <a id="main-content" tabindex="-1"></a> {# Accessibility skip link target #}
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {{ page.content }}
+    </div>
+  </main>
+
+  {# ------------------ FOOTER ------------------ #}
+  {{ include('@server_theme/footer.html.twig') }}
+
+</div>

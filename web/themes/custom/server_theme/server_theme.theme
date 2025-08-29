@@ -1,0 +1,17 @@
+<?php
+
+/**
+ * @file
+ * Theme custom logic.
+ */
+
+/**
+ * Implements hook_preprocess_html().
+ */
+function server_theme_preprocess_html(&$variables) {
+  $theme_color = theme_get_setting('theme_color');
+  if ($theme_color && $theme_color !== 'default') {
+    $variables['#attached']['library'][] = 'server_theme/theme_color_' . $theme_color;
+    $variables['attributes']['class'][] = 'theme-color--' . $theme_color;
+  }
+}

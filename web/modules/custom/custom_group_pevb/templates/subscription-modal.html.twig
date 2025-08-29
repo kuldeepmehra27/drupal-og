@@ -1,0 +1,42 @@
+<!-- Fullscreen overlay -->
+<div id="subscriptionModal"
+     class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 hidden">
+
+  <!-- Modal box -->
+  <div class="bg-white rounded-xl shadow-2xl w-full max-w-lg mx-4 p-6 relative">
+
+    <!-- Header row -->
+    <div class="flex justify-between items-start mb-4">
+      <h2 class="text-xl font-semibold">{{ 'Group Subscription'|t }}</h2>
+      <button id="closeModal"
+              class="text-gray-500 hover:text-gray-700 text-2xl font-bold leading-none">
+        &times;
+      </button>
+    </div>
+
+    <!-- Message -->
+    <p class="mb-6 text-gray-700">
+      Hi {{ name }}, click
+      <a href="{{ url }}" class="text-blue-600 font-medium underline hover:text-blue-800">{{ 'here'|t }}</a>
+      {{ 'if you would like to subscribe to this group called'|t }} <strong>{{ group }}</strong>.
+    </p>
+
+    <!-- Actions -->
+    <div class="flex justify-end space-x-2 mt-6">
+      <!-- Subscribe Button -->
+      <a href="{{ url }}"
+        class="button px-5 py-2 rounded-lg font-medium shadow-sm
+                hover:bg-blue-700 hover:shadow-md transition">
+        {{ 'Subscribe'|t }}
+      </a>
+
+      <!-- Cancel Button -->
+      <button id="cancelSubscribe"
+              class="  button px-5 py-2 rounded-lg bg-white text-gray-700 font-medium shadow-sm
+                    hover:bg-blue-700 hover:shadow-md transition">
+        {{ 'Cancel'|t }}
+      </button>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,44 @@
+{#
+  Custom menu override for Primary Menu (main)
+  Location: server_theme/templates/navigation/menu--main.html.twig
+#}
+
+{% macro menu_links(items, attributes, menu_level) %}
+  {% if items %}
+    {% if menu_level == 0 %}
+      <ul{{ attributes.addClass('flex flex-col md:flex-row md:space-x-8') }}>
+    {% else %}
+      <ul class="ml-4 space-y-2">
+    {% endif %}
+
+    {% for item in items %}
+      {%
+        set classes = [
+          'nav-link',
+          'font-medium',
+          'transition-all',
+          'duration-300',
+          'relative',
+          'group',
+          item.in_active_trail ? 'text-primary font-bold' : 'hover:text-primary'
+        ]
+      %}
+
+      <li{{ item.attributes.addClass('my-2 md:my-0') }}>
+        <a href="{{ item.url }}"{{ item.link_attributes.addClass(classes) }}>
+          {{ item.title }}
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+        </a>
+
+        {# Render submenus recursively if present #}
+        {% if item.below %}
+          {{ _self.menu_links(item.below, attributes, menu_level + 1) }}
+        {% endif %}
+      </li>
+    {% endfor %}
+
+    </ul>
+  {% endif %}
+{% endmacro %}
+
+{{ _self.menu_links(items, attributes, 0) }}

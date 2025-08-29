@@ -1,0 +1,39 @@
+<nav class="bg-white shadow-lg w-full top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-20">
+      {# Logo #}
+      <div class="flex items-center">
+        <a href="{{ path('<front>') }}" class="flex items-center group">
+          <i class="fas fa-laptop-code text-primary text-3xl mr-2"></i>
+          <span class="text-2xl font-bold">Lorem<span class="text-primary">Dev</span></span>
+        </a>
+      </div>
+
+      {# Desktop navigation #}
+      <div class="hidden md:flex items-center space-x-8" id="main-menu">
+        {{ page.primary_menu }}
+        {% if logged_in %}
+          <a href="/user" class="bg-primary text-white px-5 py-2 rounded-full">My account</a>
+        {% else %}
+          <a href="/user/login" class="bg-primary text-white px-5 py-2 rounded-full">Login</a>
+        {% endif %}
+      </div>
+
+      {# Mobile menu button #}
+      <div class="md:hidden flex items-center">
+        <button id="menu-toggle" class="text-gray-700 focus:outline-none" aria-label="Toggle menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    {# Mobile menu, hidden by default #}
+    <div class="hidden flex-col space-y-4 mt-4 md:hidden" id="mobile-menu">
+      {{ page.primary_menu }}
+      <a href="/user/login" class="bg-primary text-white px-5 py-2 rounded-full">Get Started</a>
+    </div>
+  </div>
+</nav>

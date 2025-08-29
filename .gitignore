@@ -1,0 +1,67 @@
+# -------------------------
+# Composer dependencies
+# -------------------------
+/vendor/
+
+# -------------------------
+# Drupal core and contrib
+# -------------------------
+/web/core/
+/web/modules/contrib/
+/web/themes/contrib/
+/web/profiles/contrib/
+/web/libraries/
+
+# -------------------------
+# Drupal file uploads
+# -------------------------
+/web/sites/*/files/
+# Ignore private files if configured
+/web/sites/*/private/
+
+# -------------------------
+# Config split exports (ignore local)
+# -------------------------
+/config/sync/local/*
+/config/sync/dev/*
+
+# -------------------------
+# Environment & build files
+# -------------------------
+.env
+.env.local
+.env.*.local
+
+# -------------------------
+# Node / Tailwind CSS build files
+# -------------------------
+node_modules/
+.pnp/
+.pnp.js
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Tailwind & PostCSS generated
+/web/themes/custom/**/css/
+.webpack/
+.postcssrc
+tailwind.config.js
+postcss.config.js
+
+# -------------------------
+# IDE/editor-specific files
+# -------------------------
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.bak
+
+# -------------------------
+# OS-specific files
+# -------------------------
+.DS_Store
+Thumbs.db

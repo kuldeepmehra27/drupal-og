@@ -1,0 +1,7 @@
+custom_group_pevb.style_guide:
+  path: '/style-guide'
+  defaults:
+    _controller: '\Drupal\custom_group_pevb\Controller\StyleGuideController::index'
+    _title: 'Style Guide'
+  requirements:
+    _permission: 'access content'

@@ -1,0 +1,7 @@
+name: 'Custom Group PEVB'
+type: module
+description: 'Adds a pluggable entity view builder plugin to Groups.'
+core_version_requirement: ^10
+package: Custom
+dependencies:
+  - drupal:og

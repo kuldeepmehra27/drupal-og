@@ -1,0 +1,22 @@
+name: Lorem Dev
+type: theme
+description: 'A foundation for building a theme for Drupal Starter.'
+package: Server
+core_version_requirement: ^10 || ^11
+libraries:
+  - server_theme/global-styling
+  - server_theme/global-scripts
+
+logo: logo.svg
+base theme: claro
+
+regions:
+  header: Header
+  primary_menu: 'Primary menu'
+  secondary_menu: 'Secondary menu'
+  highlighted: Highlighted
+  help: Help
+  breadcrumb: Breadcrumb
+  content: Content
+  footer: Footer
+
